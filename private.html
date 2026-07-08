@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Private Feedback | JC Construction, Invercargill</title>
+<meta name="description" content="Tell JC Construction how we can do better." />
+<meta name="theme-color" content="#211e1a" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro-mark"><span class="jc">JC</span> Construction</div>
+  <div class="intro-bar"></div>
+</div>
+
+<header class="nav scrolled" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark">JC</span> Construction</a>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:0273257882" style="display:inline-flex">027 325 7882</a>
+      <a class="btn btn-primary" href="index.html">Back to site</a>
+    </div>
+  </div>
+</header>
+
+<main class="form-wrap">
+  <div class="form-card reveal in">
+
+    <div id="formView">
+      <span class="eyebrow">Private feedback</span>
+      <h1>Tell us how we can do better</h1>
+      <p>Thanks for the honesty — this goes straight to the team so we can put it right. It won't be posted publicly.</p>
+
+      <!-- FormSubmit target is the business email (to be set on go-live). -->
+      <form id="feedbackForm" action="https://formsubmit.co/hello@jcconstruction.co.nz" method="POST">
+        <input type="hidden" name="_subject" value="Private feedback — JC Construction website" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="First and last name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.co.nz" required />
+        </div>
+        <div class="field">
+          <label for="ratingSelect">Your rating</label>
+          <div class="form-stars" id="starDisplay" aria-hidden="true">★★★★★</div>
+          <select id="ratingSelect" name="rating" required>
+            <option value="1">★ — 1 star</option>
+            <option value="2">★★ — 2 stars</option>
+            <option value="3">★★★ — 3 stars</option>
+            <option value="4">★★★★ — 4 stars</option>
+            <option value="5">★★★★★ — 5 stars</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="feedback">What happened, and how can we fix it?</label>
+          <textarea id="feedback" name="feedback" placeholder="Tell us about the job and where we fell short…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Send feedback</button>
+      </form>
+      <a class="back-link" href="index.html">← Back to JC Construction</a>
+    </div>
+
+    <div class="success-state" id="successView">
+      <div class="check">✓</div>
+      <h2>Thank you</h2>
+      <p>We've got your feedback and someone from JC Construction will be in touch. We appreciate you giving us the chance to make it right.</p>
+      <a class="btn btn-dark" href="index.html">Back to home</a>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Pre-fill rating from ?rating=X
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var r = parseInt(params.get("rating"), 10);
+    var sel = document.getElementById("ratingSelect");
+    var disp = document.getElementById("starDisplay");
+    function paint(n) { disp.textContent = "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+    if (r >= 1 && r <= 5) { sel.value = String(r); paint(r); }
+    else paint(parseInt(sel.value, 10));
+    sel.addEventListener("change", function () { paint(parseInt(sel.value, 10)); });
+  })();
+
+  // Demo submit handling: show success state (no live email endpoint configured yet).
+  document.getElementById("feedbackForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("formView").style.display = "none";
+    document.getElementById("successView").classList.add("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("load", function () {
+    var i = document.querySelector(".intro");
+    setTimeout(function () { i.classList.add("done"); }, 900);
+  });
+</script>
+</body>
+</html>

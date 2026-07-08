@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leave a Review | JC Construction, Invercargill</title>
+<meta name="description" content="Share your experience with JC Construction, Invercargill." />
+<meta name="theme-color" content="#211e1a" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro-mark"><span class="jc">JC</span> Construction</div>
+  <div class="intro-bar"></div>
+</div>
+
+<header class="nav scrolled" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark">JC</span> Construction</a>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:0273257882" style="display:inline-flex">027 325 7882</a>
+      <a class="btn btn-primary" href="index.html">Back to site</a>
+    </div>
+  </div>
+</header>
+
+<main class="review-wrap">
+  <div class="review-card reveal in">
+    <span class="eyebrow center">Your feedback</span>
+    <h1>How did we do?</h1>
+    <p>Tap a star to rate your experience with JC Construction.</p>
+    <div class="starpick" id="starpick" role="group" aria-label="Rate from 1 to 5 stars">
+      <button data-rating="1" aria-label="1 star">★</button>
+      <button data-rating="2" aria-label="2 stars">★</button>
+      <button data-rating="3" aria-label="3 stars">★</button>
+      <button data-rating="4" aria-label="4 stars">★</button>
+      <button data-rating="5" aria-label="5 stars">★</button>
+    </div>
+    <p class="review-hint" id="hint">1–3 stars sends you to a private feedback form · 4–5 stars to Google</p>
+    <a class="back-link" href="index.html">← Back to JC Construction</a>
+  </div>
+</main>
+
+<script>
+  // 4-5 stars → Google review; 1-3 → private feedback form
+  var GOOGLE_REVIEW_URL = "https://g.page/r/PLACEHOLDER/review";
+  var buttons = document.querySelectorAll("#starpick button");
+  var hint = document.getElementById("hint");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("mouseenter", function () { paint(+btn.dataset.rating); });
+    btn.addEventListener("focus", function () { paint(+btn.dataset.rating); });
+    btn.addEventListener("click", function () {
+      var r = +btn.dataset.rating;
+      hint.textContent = "Thanks — taking you there…";
+      setTimeout(function () {
+        if (r >= 4) window.location.href = GOOGLE_REVIEW_URL;
+        else window.location.href = "private.html?rating=" + r;
+      }, 350);
+    });
+  });
+  function paint(n) {
+    buttons.forEach(function (b) { b.classList.toggle("lit", +b.dataset.rating <= n); });
+  }
+  document.getElementById("starpick").addEventListener("mouseleave", function () {
+    buttons.forEach(function (b) { b.classList.remove("lit"); });
+  });
+  window.addEventListener("load", function () {
+    var i = document.querySelector(".intro");
+    setTimeout(function () { i.classList.add("done"); }, 900);
+  });
+</script>
+</body>
+</html>
