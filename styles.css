@@ -14,9 +14,9 @@
   --charcoal-2:#2c2823;
   --muted:     #6b6459;
   --line:      #ddd4c4;
-  --accent:    #c0562b;   /* burnt sienna / timber-rust */
-  --accent-d:  #a2461f;
-  --accent-soft:#f0d9cc;
+  --accent:    #f2c257;   /* JC logo gold */
+  --accent-d:  #cf9e2c;
+  --accent-soft:#f7eccf;
   --white:     #ffffff;
   --radius:    14px;
   --radius-lg: 22px;
@@ -87,7 +87,7 @@ a { color: inherit; text-decoration: none; }
   transition: transform .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease), color .25s;
   white-space: nowrap;
 }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 12px 26px -12px rgba(192,86,43,.7); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 12px 26px -12px rgba(242,194,87,.7); }
 .btn-primary:hover { background: var(--accent-d); transform: translateY(-2px); }
 .btn-ghost { background: transparent; border-color: rgba(255,255,255,.5); color: #fff; }
 .btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
@@ -197,7 +197,7 @@ a { color: inherit; text-decoration: none; }
 .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
 .trust-item { display: flex; gap: 1rem; align-items: flex-start; padding: 2.4rem clamp(1rem, 3vw, 2.4rem); border-right: 1px solid rgba(255,255,255,.1); }
 .trust-item:last-child { border-right: 0; }
-.trust-item .ic { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 11px; background: rgba(192,86,43,.18); display: grid; place-items: center; color: var(--accent); }
+.trust-item .ic { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 11px; background: rgba(242,194,87,.18); display: grid; place-items: center; color: var(--accent); }
 .trust-item h3 { font-size: 1.12rem; color: #fff; margin-bottom: .2rem; }
 .trust-item p { font-size: .93rem; color: rgba(244,239,231,.72); }
 
@@ -272,7 +272,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Review funnel banner ---------- */
 .funnel { background: var(--charcoal); color: var(--paper); text-align: center; position: relative; overflow: hidden; }
-.funnel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(192,86,43,.28), transparent 60%); }
+.funnel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(242,194,87,.28), transparent 60%); }
 .funnel-inner { position: relative; z-index: 1; max-width: 640px; margin-inline: auto; }
 .funnel .stars { font-size: 1.8rem; margin-bottom: 1.2rem; }
 .funnel h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: #fff; margin-bottom: .8rem; }
@@ -318,7 +318,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Sub-page hero ---------- */
 .page-hero { background: var(--charcoal); color: var(--paper); padding: clamp(140px, 20vh, 200px) 0 clamp(60px, 9vw, 100px); position: relative; overflow: hidden; }
-.page-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% -10%, rgba(192,86,43,.3), transparent 55%); }
+.page-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% -10%, rgba(242,194,87,.3), transparent 55%); }
 .page-hero .wrap { position: relative; z-index: 1; }
 .page-hero h1 { color: #fff; font-size: clamp(2.4rem, 6vw, 4rem); margin: 1rem 0 .6rem; }
 .page-hero p { color: rgba(244,239,231,.8); max-width: 52ch; font-size: 1.1rem; }
@@ -354,7 +354,7 @@ a { color: inherit; text-decoration: none; }
   font-family: inherit; font-size: 1rem; background: var(--white); color: var(--ink);
   transition: border-color .25s, box-shadow .25s;
 }
-.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(192,86,43,.14); }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(242,194,87,.14); }
 .field textarea { resize: vertical; min-height: 130px; }
 .form-stars { display: flex; gap: .3rem; font-size: 1.8rem; color: var(--accent); }
 .success-state { text-align: center; display: none; }
@@ -395,3 +395,13 @@ a { color: inherit; text-decoration: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   * { scroll-behavior: auto; }
 }
+
+
+/* ===== JC GOLD LOGO THEME ===== */
+.brand-logo{height:46px;width:auto;display:block}
+.footer .brand-logo{height:56px}
+.intro-logo{width:min(370px,78vw);height:auto;display:block}
+@media(max-width:600px){.brand-logo{height:34px}}
+.btn-primary{color:#241a06}
+.btn-primary:hover{color:#241a06}
+.nav.scrolled .nav-links a:hover,.nav.scrolled .nav-phone:hover,.btn-outline:hover{color:#9c7413}
